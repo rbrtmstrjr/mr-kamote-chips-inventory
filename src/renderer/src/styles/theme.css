@@ -1,0 +1,246 @@
+/* ============================================================================
+   MR. KAMOTE CHIPS — DESIGN TOKENS (single source of truth)
+   ----------------------------------------------------------------------------
+   REBRANDING = EDIT THIS FILE ONLY.
+   Every color, radius, font, shadow and spacing value in the app resolves to
+   a token defined here. No component may use a raw hex/rgb/oklch value.
+
+   Brand identity — KAMOTE CHIPS gold ("geebung" scale below):
+     • primary  — roasted gold (light mode) / vivid brand gold (dark mode)
+     • sidebar  — dark chocolate-brown frame with gold CTAs
+     • surfaces — soft warm neutrals (light) / warm charcoal (dark)
+   Green/red/blue remain functional status colors only, not branding.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   0. BRAND ACCENT SCALE — "geebung" (kamote gold)
+   The client's brand yellows. Semantic tokens below reference these; to
+   retune the accent family, edit this scale only.
+   -------------------------------------------------------------------------- */
+:root {
+  --geebung-50: #fefce8;
+  --geebung-100: #fffac2;
+  --geebung-200: #fff188;
+  --geebung-300: #ffe243;
+  --geebung-400: #ffd010;
+  --geebung-500: #efb703;
+  --geebung-600: #d69200;
+  --geebung-700: #a46304;
+  --geebung-800: #874e0c;
+  --geebung-900: #733f10;
+  --geebung-950: #432005;
+}
+
+/* ---------------------------------------------------------------------------
+   1. SEMANTIC COLOR TOKENS — light mode
+   -------------------------------------------------------------------------- */
+:root {
+  --background: oklch(0.977 0.006 80);
+  --foreground: oklch(0.25 0.025 65);
+
+  --card: oklch(0.992 0.004 85);
+  --card-foreground: oklch(0.25 0.025 65);
+
+  --popover: oklch(0.992 0.004 85);
+  --popover-foreground: oklch(0.25 0.025 65);
+
+  /* Roasted brand gold — dark enough to read as text/buttons on light */
+  --primary: var(--geebung-700);
+  --primary-foreground: var(--geebung-50);
+
+  --secondary: var(--geebung-50);
+  --secondary-foreground: var(--geebung-800);
+
+  --muted: oklch(0.945 0.01 85);
+  --muted-foreground: oklch(0.5 0.02 70);
+
+  /* Hover/highlight surface — a quiet golden cream (slightly darker than the
+     popover, low chroma), NOT the loud geebung-100. Every menu, select,
+     calendar day, and outline-button hover shares this token. */
+  --accent: oklch(0.955 0.028 92);
+  --accent-foreground: var(--geebung-900);
+
+  --destructive: oklch(0.55 0.19 25);
+  --destructive-foreground: oklch(0.985 0.01 20);
+
+  --border: oklch(0.905 0.012 80);
+  --input: oklch(0.905 0.012 80);
+  /* focus ring — deeper gold in light mode so a thin 1px ring still reads */
+  --ring: var(--geebung-600);
+
+  /* Status colors (stock levels, sync, payments).
+     --warning = geebung gold; --warning-foreground = text ON warning tints. */
+  --success: oklch(0.55 0.12 150);
+  --success-foreground: oklch(0.98 0.01 150);
+  --warning: var(--geebung-600);
+  --warning-foreground: var(--geebung-900);
+  --info: oklch(0.58 0.09 245);
+  --info-foreground: oklch(0.98 0.01 245);
+  /* Extra badge hues so every status label is distinct from the brand gold.
+     Each doubles as its own text + tint + border color (see badge.tsx). */
+  --terracotta: oklch(0.53 0.15 42);
+  --teal: oklch(0.5 0.09 195);
+
+  /* Charts — brand gold, burnt orange, fresh green, deep brown, slate blue */
+  --chart-1: var(--geebung-500);
+  --chart-2: oklch(0.62 0.14 40);
+  --chart-3: oklch(0.63 0.1 150);
+  --chart-4: var(--geebung-800);
+  --chart-5: oklch(0.6 0.08 245);
+
+  /* Branded sidebar — dark chocolate frame, vivid gold CTA */
+  --sidebar: var(--geebung-950);
+  --sidebar-foreground: var(--geebung-50);
+  --sidebar-primary: var(--geebung-400);
+  --sidebar-primary-foreground: var(--geebung-950);
+  --sidebar-accent: var(--geebung-900);
+  --sidebar-accent-foreground: var(--geebung-50);
+  --sidebar-border: var(--geebung-900);
+  --sidebar-ring: var(--geebung-400);
+
+  /* -------------------------------------------------------------------------
+     2. SHAPE / ELEVATION / TYPE — shared across modes
+     ---------------------------------------------------------------------- */
+  --radius: 0.5rem;
+
+  --shadow-xs: 0 1px 2px 0 oklch(0.3 0.03 60 / 0.05);
+  --shadow-sm: 0 1px 3px 0 oklch(0.3 0.03 60 / 0.08), 0 1px 2px -1px oklch(0.3 0.03 60 / 0.08);
+  --shadow-md: 0 4px 8px -2px oklch(0.3 0.03 60 / 0.1), 0 2px 4px -2px oklch(0.3 0.03 60 / 0.06);
+  --shadow-lg: 0 12px 24px -6px oklch(0.3 0.03 60 / 0.14), 0 4px 8px -4px oklch(0.3 0.03 60 / 0.08);
+
+  --font-sans-stack: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display-stack: 'Fraunces Variable', 'Georgia', 'Times New Roman', serif;
+}
+
+/* ---------------------------------------------------------------------------
+   3. SEMANTIC COLOR TOKENS — dark mode
+   -------------------------------------------------------------------------- */
+.dark {
+  --background: oklch(0.18 0.012 70);
+  --foreground: oklch(0.93 0.01 85);
+
+  --card: oklch(0.215 0.014 70);
+  --card-foreground: oklch(0.93 0.01 85);
+
+  --popover: oklch(0.23 0.016 70);
+  --popover-foreground: oklch(0.93 0.01 85);
+
+  /* Vivid brand gold with dark roast text */
+  --primary: var(--geebung-400);
+  --primary-foreground: var(--geebung-950);
+
+  --secondary: oklch(0.27 0.02 70);
+  --secondary-foreground: var(--geebung-100);
+
+  --muted: oklch(0.255 0.015 70);
+  --muted-foreground: oklch(0.69 0.015 75);
+
+  --accent: var(--geebung-950);
+  --accent-foreground: var(--geebung-200);
+
+  --destructive: oklch(0.66 0.16 25);
+  --destructive-foreground: oklch(0.98 0.01 20);
+
+  --border: oklch(0.285 0.015 70);
+  --input: oklch(0.305 0.015 70);
+  --ring: var(--geebung-400);
+
+  --success: oklch(0.7 0.11 150);
+  --success-foreground: oklch(0.2 0.03 150);
+  --warning: var(--geebung-400);
+  --warning-foreground: var(--geebung-200);
+  --info: oklch(0.7 0.09 245);
+  --info-foreground: oklch(0.2 0.03 245);
+  --terracotta: oklch(0.72 0.14 45);
+  --teal: oklch(0.72 0.1 195);
+
+  --chart-1: var(--geebung-400);
+  --chart-2: oklch(0.7 0.13 40);
+  --chart-3: oklch(0.72 0.1 150);
+  --chart-4: var(--geebung-600);
+  --chart-5: oklch(0.7 0.08 245);
+
+  /* Same chocolate-brown brand frame as light mode — the sidebar is the
+     brand anchor and should read identically in both themes. */
+  --sidebar: var(--geebung-950);
+  --sidebar-foreground: var(--geebung-50);
+  --sidebar-primary: var(--geebung-400);
+  --sidebar-primary-foreground: var(--geebung-950);
+  --sidebar-accent: var(--geebung-900);
+  --sidebar-accent-foreground: var(--geebung-50);
+  --sidebar-border: var(--geebung-900);
+  --sidebar-ring: var(--geebung-400);
+
+  --shadow-xs: 0 1px 2px 0 oklch(0.05 0.01 60 / 0.4);
+  --shadow-sm: 0 1px 3px 0 oklch(0.05 0.01 60 / 0.5), 0 1px 2px -1px oklch(0.05 0.01 60 / 0.5);
+  --shadow-md: 0 4px 8px -2px oklch(0.05 0.01 60 / 0.5), 0 2px 4px -2px oklch(0.05 0.01 60 / 0.4);
+  --shadow-lg: 0 12px 24px -6px oklch(0.05 0.01 60 / 0.6), 0 4px 8px -4px oklch(0.05 0.01 60 / 0.5);
+}
+
+/* ---------------------------------------------------------------------------
+   4. TAILWIND THEME MAPPING — exposes tokens as utility classes.
+   Components use `bg-primary`, `text-muted-foreground`, `font-display`,
+   `shadow-md`, `rounded-lg`, `bg-chart-2`, etc. — never raw values.
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-terracotta: var(--terracotta);
+  --color-teal: var(--teal);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --font-sans: var(--font-sans-stack);
+  --font-display: var(--font-display-stack);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  /* Spacing scale: Tailwind's 4px-base scale, made explicit as a token */
+  --spacing: 0.25rem;
+}
